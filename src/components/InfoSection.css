@@ -1,0 +1,266 @@
+.info-section {
+  position: relative;
+  width: 100%;
+  background-color: #ECE5DB;
+  padding: 80px 0;
+}
+
+.info-container {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+@media (min-width: 1024px) {
+  .info-container {
+    padding: 0 40px;
+  }
+}
+
+/* Header con título y número */
+.info-header {
+  position: relative;
+  margin-bottom: 60px;
+}
+
+.info-main-title {
+  font-family: Georgia, 'Times New Roman', Times, serif;
+  font-size: 4rem;
+  line-height: 0.95;
+  color: #412E1C;
+  margin: 0;
+  font-weight: 400;
+  letter-spacing: -0.02em;
+}
+
+@media (min-width: 640px) {
+  .info-main-title {
+    font-size: 5.5rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .info-main-title {
+    font-size: 7rem;
+  }
+}
+
+.trend-italic {
+  font-style: italic;
+  font-weight: 300;
+}
+
+.info-number {
+  position: absolute;
+  top: 50%;
+  right: 0;
+  transform: translateY(-50%);
+  font-family: Georgia, 'Times New Roman', Times, serif;
+  font-size: 3rem;
+  color: #412E1C;
+  font-weight: 300;
+}
+
+@media (min-width: 640px) {
+  .info-number {
+    font-size: 4rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .info-number {
+    font-size: 5rem;
+    right: 40px;
+  }
+}
+
+/* Contenido principal */
+.info-content {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 40px;
+  align-items: start;
+}
+
+@media (min-width: 1024px) {
+  .info-content {
+    grid-template-columns: 400px 1fr;
+    gap: 60px;
+  }
+}
+
+/* Imagen */
+.info-image-wrapper {
+  position: relative;
+  width: 100%;
+  max-width: 400px;
+  aspect-ratio: 3 / 4;
+  overflow: hidden;
+  margin: 0 auto;
+}
+
+@media (min-width: 1024px) {
+  .info-image-wrapper {
+    margin: 0;
+  }
+}
+
+.info-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+/* Contenido de texto */
+.info-text-content {
+  position: relative;
+}
+
+.info-subtitle {
+  font-family: Georgia, 'Times New Roman', Times, serif;
+  font-size: 2rem;
+  color: #412E1C;
+  margin: 0 0 24px 0;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+}
+
+@media (min-width: 640px) {
+  .info-subtitle {
+    font-size: 2.5rem;
+  }
+}
+
+.info-description {
+  font-family: sans-serif;
+  color: #412E1C;
+}
+
+.info-important {
+  font-size: 15px;
+  line-height: 1.6;
+  margin: 0 0 20px 0;
+  font-weight: 600;
+  color: #8B4513;
+}
+
+@media (min-width: 640px) {
+  .info-important {
+    font-size: 16px;
+  }
+}
+
+.info-process {
+  font-size: 14px;
+  line-height: 1.7;
+  margin: 0 0 20px 0;
+}
+
+@media (min-width: 640px) {
+  .info-process {
+    font-size: 15px;
+  }
+}
+
+.info-process strong {
+  font-weight: 600;
+  color: #412E1C;
+}
+
+.info-detail {
+  font-size: 13px;
+  line-height: 1.8;
+  margin: 0 0 30px 0;
+  color: #5a4a3a;
+}
+
+@media (min-width: 640px) {
+  .info-detail {
+    font-size: 14px;
+  }
+}
+
+/* Especificaciones */
+.info-specs {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+  margin-bottom: 30px;
+  padding: 24px 0;
+  border-top: 1px solid rgba(65, 46, 28, 0.2);
+  border-bottom: 1px solid rgba(65, 46, 28, 0.2);
+}
+
+@media (min-width: 640px) {
+  .info-specs {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+  }
+}
+
+.spec-item {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.spec-label {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: #8a6d55;
+  font-weight: 600;
+}
+
+.spec-value {
+  font-size: 15px;
+  color: #412E1C;
+  font-weight: 500;
+}
+
+/* Botones */
+.info-buttons {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.info-btn {
+  padding: 12px 32px;
+  font-size: 15px;
+  font-family: sans-serif;
+  letter-spacing: 0.025em;
+  border: 2px solid #412E1C;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-weight: 500;
+  text-transform: capitalize;
+}
+
+.info-btn-primary {
+  background-color: #412E1C;
+  color: #f5f5f5;
+}
+
+.info-btn-primary:hover {
+  background-color: transparent;
+  color: #412E1C;
+}
+
+.info-btn-secondary {
+  background-color: transparent;
+  color: #412E1C;
+}
+
+.info-btn-secondary:hover {
+  background-color: #412E1C;
+  color: #f5f5f5;
+}
+
+@media (min-width: 640px) {
+  .info-btn {
+    font-size: 16px;
+    padding: 14px 40px;
+  }
+}
