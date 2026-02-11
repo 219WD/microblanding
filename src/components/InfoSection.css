@@ -1,8 +1,11 @@
+/* InfoSection.css — con will-change para optimizar animaciones */
+
 .info-section {
   position: relative;
   width: 100%;
   background-color: #ECE5DB;
   padding: 80px 0;
+  overflow: hidden;
 }
 
 .info-container {
@@ -31,6 +34,18 @@
   margin: 0;
   font-weight: 400;
   letter-spacing: -0.02em;
+  will-change: transform, opacity;
+}
+
+/* SplitText wrapper dentro del título */
+.title-line-split {
+  display: inline-block;
+  overflow: hidden;
+}
+
+.title-line-split .split-char {
+  display: inline-block;
+  will-change: transform, opacity;
 }
 
 @media (min-width: 640px) {
@@ -59,6 +74,7 @@
   font-size: 3rem;
   color: #412E1C;
   font-weight: 300;
+  will-change: transform, opacity;
 }
 
 @media (min-width: 640px) {
@@ -97,6 +113,7 @@
   aspect-ratio: 3 / 4;
   overflow: hidden;
   margin: 0 auto;
+  will-change: clip-path, transform;
 }
 
 @media (min-width: 1024px) {
@@ -124,6 +141,7 @@
   margin: 0 0 24px 0;
   font-weight: 400;
   letter-spacing: -0.01em;
+  will-change: transform, opacity;
 }
 
 @media (min-width: 640px) {
@@ -143,6 +161,7 @@
   margin: 0 0 20px 0;
   font-weight: 600;
   color: #8B4513;
+  will-change: transform, opacity;
 }
 
 @media (min-width: 640px) {
@@ -155,6 +174,7 @@
   font-size: 14px;
   line-height: 1.7;
   margin: 0 0 20px 0;
+  will-change: transform, opacity;
 }
 
 @media (min-width: 640px) {
@@ -173,6 +193,7 @@
   line-height: 1.8;
   margin: 0 0 30px 0;
   color: #5a4a3a;
+  will-change: transform, opacity;
 }
 
 @media (min-width: 640px) {
@@ -203,6 +224,7 @@
   display: flex;
   flex-direction: column;
   gap: 4px;
+  will-change: transform, opacity;
 }
 
 .spec-label {
@@ -236,6 +258,7 @@
   transition: all 0.3s ease;
   font-weight: 500;
   text-transform: capitalize;
+  will-change: transform, opacity;
 }
 
 .info-btn-primary {

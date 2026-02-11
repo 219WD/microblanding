@@ -1,3 +1,5 @@
+/* MicrobladingSlider.css — con will-change para optimizar animaciones */
+
 .slider-section {
   position: relative;
   width: 100%;
@@ -60,6 +62,7 @@
 
 .content-wrapper > * {
   opacity: 0;
+  will-change: transform, opacity;
 }
 
 .slide-title {
@@ -159,6 +162,7 @@
   overflow: hidden;
   box-shadow: 0 20px 60px rgba(65, 46, 28, 0.15);
   opacity: 0;
+  will-change: transform, opacity;
 }
 
 .slide-image {
@@ -176,6 +180,8 @@
   margin-top: 40px;
   position: relative;
   z-index: 20;
+  opacity: 0;
+  will-change: transform, opacity;
 }
 
 .dot {
@@ -217,6 +223,8 @@
   transition: all 0.3s ease;
   font-weight: 300;
   line-height: 1;
+  opacity: 0;
+  will-change: opacity;
 }
 
 .slider-arrow:hover {

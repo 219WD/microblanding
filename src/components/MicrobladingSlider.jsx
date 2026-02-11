@@ -1,6 +1,7 @@
-import React, { useEffect, useRef, useState } from 'react';
-import { gsap } from 'gsap';
+// src/components/MicrobladingSlider.jsx
+import React, { useState } from 'react';
 import './MicrobladingSlider.css';
+import useMicrobladingSliderAnimations from '../hooks/useMicrobladingSliderAnimations';
 import slide1 from '../assets/03.webp';
 import slide2 from '../assets/04.webp';
 import slide3 from '../assets/05.jpg';
@@ -37,68 +38,27 @@ const slides = [
 
 const MicrobladingSlider = () => {
   const [currentSlide, setCurrentSlide] = useState(0);
-  const titleRef = useRef(null);
-  const descriptionRef = useRef(null);
-  const quoteRef = useRef(null);
-  const detailRef = useRef(null);
-  const imageRef = useRef(null);
-  
-  useEffect(() => {
-    // Animación de entrada
-    const tl = gsap.timeline();
-    
-    tl.fromTo(
-      titleRef.current,
-      { opacity: 0, y: 30 },
-      { opacity: 1, y: 0, duration: 0.8, ease: 'power3.out' }
-    )
-    .fromTo(
-      descriptionRef.current,
-      { opacity: 0, y: 30 },
-      { opacity: 1, y: 0, duration: 0.8, ease: 'power3.out' },
-      '-=0.6'
-    )
-    .fromTo(
-      quoteRef.current,
-      { opacity: 0, y: 30 },
-      { opacity: 1, y: 0, duration: 0.8, ease: 'power3.out' },
-      '-=0.6'
-    )
-    .fromTo(
-      detailRef.current,
-      { opacity: 0, y: 30 },
-      { opacity: 1, y: 0, duration: 0.8, ease: 'power3.out' },
-      '-=0.6'
-    )
-    .fromTo(
-      imageRef.current,
-      { opacity: 0, scale: 0.95 },
-      { opacity: 1, scale: 1, duration: 1, ease: 'power3.out' },
-      '-=1'
-    );
-  }, [currentSlide]);
+
+  const {
+    sectionRef,
+    titleRef,
+    descriptionRef,
+    quoteRef,
+    detailRef,
+    imageRef,
+    dotsRef,
+    arrowPrevRef,
+    arrowNextRef,
+    animateSlideOut,
+  } = useMicrobladingSliderAnimations(currentSlide);
 
   const changeSlide = (newIndex) => {
     if (newIndex === currentSlide) return;
-
-    // Animación de salida
-    const tl = gsap.timeline({
-      onComplete: () => setCurrentSlide(newIndex)
+    
+    // Animar salida y luego cambiar slide
+    animateSlideOut(() => {
+      setCurrentSlide(newIndex);
     });
-
-    tl.to([titleRef.current, descriptionRef.current, quoteRef.current, detailRef.current], {
-      opacity: 0,
-      y: -20,
-      duration: 0.4,
-      stagger: 0.05,
-      ease: 'power2.in'
-    })
-    .to(imageRef.current, {
-      opacity: 0,
-      scale: 0.95,
-      duration: 0.4,
-      ease: 'power2.in'
-    }, '-=0.4');
   };
 
   const nextSlide = () => {
@@ -112,9 +72,10 @@ const MicrobladingSlider = () => {
   const currentSlideData = slides[currentSlide];
 
   return (
-    <section className="slider-section">
+    <section ref={sectionRef} className="slider-section">
       <div className="slider-container">
         <div className="slide active">
+          
           {/* Content area */}
           <div className="slide-content">
             <div className="content-wrapper">
@@ -123,15 +84,12 @@ const MicrobladingSlider = () => {
                 <br />
                 <em className="title-italic">{currentSlideData.titleItalic}</em>
               </h2>
-
               <p className="slide-description" ref={descriptionRef}>
                 {currentSlideData.description}
               </p>
-
               <div className="slide-quote" ref={quoteRef}>
                 <p>{currentSlideData.quote}</p>
               </div>
-
               <p className="slide-detail" ref={detailRef}>
                 {currentSlideData.detail}
               </p>
@@ -151,7 +109,7 @@ const MicrobladingSlider = () => {
         </div>
 
         {/* Navigation dots */}
-        <div className="slider-dots">
+        <div ref={dotsRef} className="slider-dots">
           {slides.map((_, index) => (
             <button
               key={index}
@@ -164,6 +122,7 @@ const MicrobladingSlider = () => {
 
         {/* Navigation arrows */}
         <button
+          ref={arrowPrevRef}
           className="slider-arrow slider-arrow-prev"
           onClick={prevSlide}
           aria-label="Slide anterior"
@@ -171,6 +130,7 @@ const MicrobladingSlider = () => {
           ‹
         </button>
         <button
+          ref={arrowNextRef}
           className="slider-arrow slider-arrow-next"
           onClick={nextSlide}
           aria-label="Siguiente slide"

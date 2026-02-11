@@ -1,8 +1,10 @@
+// src/components/FAQSection.jsx
 import React, { useState } from 'react';
 import './FAQSection.css';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faPlus, faMinus } from '@fortawesome/free-solid-svg-icons';
-import microbladingDetail from '../assets/06.jpg'; // Ajusta la ruta de tu imagen
+import useFAQSectionAnimations from '../hooks/useFAQSectionAnimations';
+import microbladingDetail from '../assets/06.jpg';
 
 const faqs = [
   {
@@ -40,18 +42,30 @@ const faqs = [
 const FAQSection = () => {
   const [openFAQ, setOpenFAQ] = useState(null);
 
+  const {
+    sectionRef,
+    badgeRef,
+    titleRef,
+    imageRef,
+    cardRef,
+    subtitleRef,
+    introTextRef,
+    faqListRef,
+  } = useFAQSectionAnimations();
+
   const toggleFAQ = (id) => {
     setOpenFAQ(openFAQ === id ? null : id);
   };
 
   return (
-    <section className="faq-section">
+    <section ref={sectionRef} className="faq-section">
       <div className="faq-container">
+        
         {/* Badge */}
-        <div className="faq-badge">SERVICIO</div>
+        <div ref={badgeRef} className="faq-badge">SERVICIO</div>
 
         {/* Título principal */}
-        <h2 className="faq-main-title">
+        <h2 ref={titleRef} className="faq-main-title">
           Qué puedo esperar yo
           <br />
           de este servicio?
@@ -59,17 +73,19 @@ const FAQSection = () => {
 
         {/* Contenido */}
         <div className="faq-content">
+          
           {/* Columna izquierda - Imagen y card */}
           <div className="faq-left">
             <div className="faq-image-wrapper">
               <img
+                ref={imageRef}
                 src={microbladingDetail}
                 alt="Proceso de microblading"
                 className="faq-image"
               />
               
               {/* Card verde superpuesta */}
-              <div className="faq-card">
+              <div ref={cardRef} className="faq-card">
                 <p>
                   Nuestro proceso está diseñado para garantizar tu comodidad y satisfacción. Cada paso es realizado con precisión y cuidado, asegurándonos de que obtengas las cejas de tus sueños. Tu confianza y bienestar son nuestra prioridad.
                 </p>
@@ -80,14 +96,14 @@ const FAQSection = () => {
           {/* Columna derecha - FAQs */}
           <div className="faq-right">
             <div className="faq-intro">
-              <h3 className="faq-subtitle">Primera cita</h3>
-              <p className="faq-intro-text">
+              <h3 ref={subtitleRef} className="faq-subtitle">Primera cita</h3>
+              <p ref={introTextRef} className="faq-intro-text">
                 Cuando nos visites, discutiremos tus preferencias y qué tipo de cejas deseas obtener. Es importante que nos cuentes tus expectativas y cualquier duda que tengas. Este es el momento ideal para que te sientas completamente segura y preparada.
               </p>
             </div>
 
             {/* Lista de FAQs */}
-            <div className="faq-list">
+            <div ref={faqListRef} className="faq-list">
               {faqs.map((faq) => (
                 <div
                   key={faq.id}

@@ -1,8 +1,11 @@
+/* FAQSection.css — con will-change para optimizar animaciones */
+
 .faq-section {
   position: relative;
   width: 100%;
   background-color: #ECE5DB;
   padding: 80px 0;
+  overflow: hidden;
 }
 
 .faq-container {
@@ -29,6 +32,7 @@
   padding: 8px 20px;
   font-weight: 500;
   margin-bottom: 24px;
+  will-change: transform, opacity;
 }
 
 @media (min-width: 640px) {
@@ -46,6 +50,7 @@
   margin: 0 0 60px 0;
   font-weight: 300;
   letter-spacing: -0.01em;
+  will-change: transform, opacity;
 }
 
 @media (min-width: 640px) {
@@ -96,6 +101,7 @@
   width: 100%;
   height: auto;
   display: block;
+  will-change: clip-path, transform;
 }
 
 /* Card verde superpuesta */
@@ -108,6 +114,7 @@
   padding: 28px 24px;
   max-width: 280px;
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+  will-change: transform, opacity;
 }
 
 @media (min-width: 640px) {
@@ -152,6 +159,7 @@
   color: #412E1C;
   margin: 0 0 16px 0;
   font-weight: 400;
+  will-change: transform, opacity;
 }
 
 @media (min-width: 640px) {
@@ -166,6 +174,7 @@
   color: #5a4a3a;
   margin: 0;
   font-family: sans-serif;
+  will-change: transform, opacity;
 }
 
 @media (min-width: 640px) {
@@ -184,6 +193,7 @@
 .faq-item {
   border-bottom: 1px solid rgba(65, 46, 28, 0.2);
   padding: 20px 0;
+  will-change: transform, opacity;
 }
 
 .faq-question {

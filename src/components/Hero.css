@@ -1,4 +1,48 @@
-/* Estilos generales del Hero */
+/* ══════════════════════════════════════════════════════════════════
+   HERO LOADER (Pantalla de carga inicial)
+   ══════════════════════════════════════════════════════════════════ */
+
+.hero-loader {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: #ffffff;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.hero-loader__logo {
+  position: relative;
+  z-index: 10001;
+  max-width: 280px;
+  width: 50%;
+  height: auto;
+  opacity: 0;
+  will-change: transform, opacity;
+}
+
+.hero-loader__circle {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 100px;
+  height: 100px;
+  background-color: #ECE5DB;
+  border-radius: 50%;
+  transform: translate(-50%, -50%) scale(0);
+  z-index: 10000;
+  will-change: transform;
+}
+
+/* ══════════════════════════════════════════════════════════════════
+   HERO SECTION
+   ══════════════════════════════════════════════════════════════════ */
+
 .hero-section {
   position: relative;
   width: 100%;
@@ -12,15 +56,20 @@
   margin: 0 auto;
   max-width: 1280px;
   padding: 40px 24px;
+  min-height: 500px;
 }
 
 @media (min-width: 1024px) {
   .hero-container {
-    padding: 56px 0 56px 40px; /* Solo padding a la izquierda */
+    padding: 56px 0 56px 40px;
+    min-height: 650px;
   }
 }
 
-/* Badge styles */
+/* ══════════════════════════════════════════════════════════════════
+   BADGE
+   ══════════════════════════════════════════════════════════════════ */
+
 .badge-container {
   display: flex;
   justify-content: center;
@@ -43,6 +92,8 @@
   font-family: sans-serif;
   padding: 10px 24px;
   font-weight: 500;
+  opacity: 0;
+  will-change: transform, opacity;
 }
 
 @media (min-width: 640px) {
@@ -51,12 +102,18 @@
   }
 }
 
-/* Main content area */
+/* ══════════════════════════════════════════════════════════════════
+   MAIN CONTENT
+   ══════════════════════════════════════════════════════════════════ */
+
 .main-content {
   position: relative;
 }
 
-/* Images container - MODIFICADO para que sea más pequeña y pegada al borde */
+/* ══════════════════════════════════════════════════════════════════
+   IMAGES
+   ══════════════════════════════════════════════════════════════════ */
+
 .images-container {
   margin-bottom: 32px;
   position: relative;
@@ -66,41 +123,27 @@
   .images-container {
     position: absolute;
     top: -40px;
-    right: 0; /* Pegado al borde derecho del contenedor */
-    width: 45%; /* REDUCIDO de 55% a 45% (o el porcentaje que prefieras) */
-    z-index: 0;
-    margin-bottom: 0;
-  }
-}
-
-/* Si quieres que sea aún más pequeña, prueba con estos valores: */
-@media (min-width: 1024px) {
-  .images-container {
-    position: absolute;
-    top: -40px;
     right: 0;
-    width: 40%; /* Más pequeño - ajusta según prefieras */
-    max-width: 500px; /* O usa un max-width fijo */
+    width: 40%;
+    max-width: 500px;
+    height: 500px;
     z-index: 0;
     margin-bottom: 0;
   }
 }
 
-/* Large image wrapper */
 .large-image-wrapper {
   position: relative;
   width: 100%;
   aspect-ratio: 4 / 3;
   overflow: hidden;
+  will-change: clip-path;
 }
 
-/* Ajusta el aspect-ratio si quieres una forma diferente */
 @media (min-width: 1024px) {
   .large-image-wrapper {
-    aspect-ratio: 3 / 4; /* Más alta que ancha */
-    /* O */
-    /* aspect-ratio: 1 / 1; /* Cuadrada */
-    /* O mantén 4/3 si prefieres */
+    height: 100%;
+    aspect-ratio: 3 / 4;
   }
 }
 
@@ -108,10 +151,9 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: top;
+  object-position: center 25%;
 }
 
-/* Detail image - Ajustar posición para la nueva imagen más pequeña */
 .detail-image-wrapper {
   position: absolute;
   bottom: -30px;
@@ -123,6 +165,7 @@
   box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
   overflow: hidden;
   border-radius: 2px;
+  will-change: clip-path, transform, opacity;
 }
 
 @media (min-width: 640px) {
@@ -135,10 +178,10 @@
 
 @media (min-width: 1024px) {
   .detail-image-wrapper {
-    left: 10%; /* Ajustado porque la imagen principal es más pequeña */
-    width: 180px; /* También puedes hacerla más pequeña */
+    left: 10%;
+    width: 180px;
     height: 180px;
-    bottom: -20px; /* Subirla un poco si la imagen principal es más chica */
+    bottom: -20px;
   }
 }
 
@@ -149,7 +192,10 @@
   object-position: center;
 }
 
-/* Title styles */
+/* ══════════════════════════════════════════════════════════════════
+   TITLE
+   ══════════════════════════════════════════════════════════════════ */
+
 .title-container {
   position: relative;
   z-index: 10;
@@ -162,11 +208,14 @@
   letter-spacing: -0.02em;
   margin: 0;
   padding: 0;
+  display: flex;
+  flex-direction: column;
 }
 
 .title-line {
   display: block;
   font-size: 4rem;
+  overflow: hidden;
 }
 
 .second-line {
@@ -205,7 +254,16 @@
   }
 }
 
-/* CTA section */
+/* SplitText chars styling */
+.title-line .split-char {
+  display: inline-block;
+  will-change: transform, opacity;
+}
+
+/* ══════════════════════════════════════════════════════════════════
+   CTA SECTION
+   ══════════════════════════════════════════════════════════════════ */
+
 .cta-container {
   position: relative;
   z-index: 10;
@@ -227,6 +285,8 @@
   max-width: 600px;
   margin: 0;
   margin-bottom: 16px;
+  opacity: 0;
+  will-change: transform, opacity;
 }
 
 @media (min-width: 640px) {
@@ -241,88 +301,10 @@
   }
 }
 
-/* CTA button */
-.cta-button {
-  margin-top: 20px;
-  display: inline-block;
-  background-color: #412E1C;
-  color: #f5f5f5;
-  padding: 14px 40px;
-  font-size: 16px;
-  font-family: sans-serif;
-  letter-spacing: 0.025em;
-  border: 2px solid #412E1C;
-  text-decoration: none;
-  cursor: pointer;
-  transition: all 0.3s ease;
-  font-weight: 500;
-}
+/* ══════════════════════════════════════════════════════════════════
+   INFO ICONS
+   ══════════════════════════════════════════════════════════════════ */
 
-.cta-button:hover {
-  background-color: transparent;
-  color: #412E1C;
-}
-
-@media (min-width: 640px) {
-  .cta-button {
-    font-size: 18px;
-  }
-}
-
-/* Bottom spacing */
-.bottom-spacing {
-  height: 40px;
-}
-
-@media (min-width: 1024px) {
-  .bottom-spacing {
-    height: 0;
-  }
-}
-
-/* Añade estas reglas a tu CSS actual */
-
-/* 1. Asegurar altura del contenedor principal */
-.hero-container {
-  min-height: 500px;
-}
-
-@media (min-width: 1024px) {
-  .hero-container {
-    min-height: 650px; /* Más alto para acomodar la imagen */
-  }
-}
-
-/* 2. Altura FIJA para la imagen grande en desktop */
-@media (min-width: 1024px) {
-  .images-container {
-    height: 500px; /* O la altura que necesites */
-  }
-  
-  .large-image-wrapper {
-    height: 100%; /* Ocupa toda la altura del contenedor */
-  }
-}
-
-/* 3. Ajustar la posición vertical de la imagen */
-@media (min-width: 1024px) {
-  .large-image {
-    object-position: center 25%; /* 25% desde arriba - ajusta según necesites */
-  }
-}
-
-/* 4. Más espacio abajo */
-.bottom-spacing {
-  height: 80px;
-}
-
-@media (min-width: 1024px) {
-  .bottom-spacing {
-    height: 60px;
-  }
-}
-
-/* Info icons section */
 .info-icons {
   display: flex;
   flex-direction: column;
@@ -345,6 +327,8 @@
   color: #412E1C;
   font-size: 15px;
   font-family: sans-serif;
+  opacity: 0;
+  will-change: transform, opacity;
 }
 
 .info-item svg {
@@ -360,5 +344,52 @@
   
   .info-item svg {
     font-size: 20px;
+  }
+}
+
+/* ══════════════════════════════════════════════════════════════════
+   CTA BUTTON
+   ══════════════════════════════════════════════════════════════════ */
+
+.cta-button {
+  margin-top: 20px;
+  display: inline-block;
+  background-color: #412E1C;
+  color: #f5f5f5;
+  padding: 14px 40px;
+  font-size: 16px;
+  font-family: sans-serif;
+  letter-spacing: 0.025em;
+  border: 2px solid #412E1C;
+  text-decoration: none;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-weight: 500;
+  opacity: 0;
+  will-change: transform, opacity;
+}
+
+.cta-button:hover {
+  background-color: transparent;
+  color: #412E1C;
+}
+
+@media (min-width: 640px) {
+  .cta-button {
+    font-size: 18px;
+  }
+}
+
+/* ══════════════════════════════════════════════════════════════════
+   BOTTOM SPACING
+   ══════════════════════════════════════════════════════════════════ */
+
+.bottom-spacing {
+  height: 80px;
+}
+
+@media (min-width: 1024px) {
+  .bottom-spacing {
+    height: 60px;
   }
 }

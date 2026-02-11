@@ -1,3 +1,5 @@
+/* CTASection.css — con will-change para optimizar animaciones */
+
 .cta-section {
   position: relative;
   width: 100%;
@@ -49,6 +51,7 @@
   padding: 8px 20px;
   font-weight: 500;
   margin-bottom: 24px;
+  will-change: transform, opacity;
 }
 
 @media (min-width: 640px) {
@@ -65,6 +68,7 @@
   margin: 0 0 30px 0;
   font-weight: 300;
   letter-spacing: -0.02em;
+  will-change: transform, opacity;
 }
 
 @media (min-width: 640px) {
@@ -92,6 +96,7 @@
   margin: 0 0 40px 0;
   font-family: sans-serif;
   max-width: 600px;
+  will-change: transform, opacity;
 }
 
 @media (min-width: 640px) {
@@ -118,6 +123,7 @@
   transition: all 0.3s ease;
   font-weight: 500;
   text-decoration: none;
+  will-change: transform, opacity;
 }
 
 @media (min-width: 640px) {
@@ -156,6 +162,7 @@
   background-color: #F5F1ED;
   padding: 40px 32px;
   box-shadow: 0 10px 40px rgba(65, 46, 28, 0.1);
+  will-change: transform, opacity;
 }
 
 @media (min-width: 640px) {
@@ -170,6 +177,7 @@
   color: #412E1C;
   margin: 0 0 32px 0;
   font-weight: 400;
+  will-change: transform, opacity;
 }
 
 /* Lista de contacto */
@@ -186,6 +194,7 @@
   gap: 16px;
   text-decoration: none;
   transition: transform 0.3s ease;
+  will-change: transform, opacity;
 }
 
 .cta-contact-item:hover {
@@ -225,6 +234,7 @@
 .cta-hours {
   padding-top: 32px;
   border-top: 1px solid rgba(65, 46, 28, 0.2);
+  will-change: transform, opacity;
 }
 
 .cta-hours-title {
@@ -261,6 +271,7 @@
   padding: 40px 20px;
   border-top: 1px solid rgba(65, 46, 28, 0.15);
   border-bottom: 1px solid rgba(65, 46, 28, 0.15);
+  will-change: transform, opacity;
 }
 
 .cta-quote p {

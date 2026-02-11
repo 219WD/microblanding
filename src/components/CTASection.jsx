@@ -1,30 +1,47 @@
+// src/components/CTASection.jsx
 import React from 'react';
 import './CTASection.css';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faInstagram, faWhatsapp } from '@fortawesome/free-brands-svg-icons';
 import { faEnvelope, faPhone } from '@fortawesome/free-solid-svg-icons';
+import useCTASectionAnimations from '../hooks/useCTASectionAnimations';
 
 const CTASection = () => {
+  const {
+    sectionRef,
+    badgeRef,
+    titleRef,
+    descriptionRef,
+    buttonsRef,
+    cardRef,
+    cardTitleRef,
+    contactListRef,
+    hoursRef,
+    quoteRef,
+  } = useCTASectionAnimations();
+
   return (
-    <section className="cta-section">
+    <section ref={sectionRef} className="cta-section">
       <div className="cta-container">
+        
         {/* Contenido principal */}
         <div className="cta-content">
+          
           {/* Lado izquierdo - Texto principal */}
           <div className="cta-left">
-            <span className="cta-badge">AGENDA TU CITA</span>
+            <span ref={badgeRef} className="cta-badge">AGENDA TU CITA</span>
             
-            <h2 className="cta-title">
+            <h2 ref={titleRef} className="cta-title">
               Lista para transformar
               <br />
               <em className="cta-title-italic">tus cejas?</em>
             </h2>
 
-            <p className="cta-description">
+            <p ref={descriptionRef} className="cta-description">
               Da el primer paso hacia las cejas de tus sueños. Nuestro equipo de expertos está listo para brindarte una experiencia personalizada y resultados excepcionales que realzarán tu belleza natural.
             </p>
 
-            <div className="cta-buttons">
+            <div ref={buttonsRef} className="cta-buttons">
               <a href="#agendar" className="cta-btn cta-btn-primary">
                 Agendar ahora
               </a>
@@ -36,10 +53,10 @@ const CTASection = () => {
 
           {/* Lado derecho - Información de contacto */}
           <div className="cta-right">
-            <div className="cta-info-card">
-              <h3 className="cta-card-title">Contacto</h3>
+            <div ref={cardRef} className="cta-info-card">
+              <h3 ref={cardTitleRef} className="cta-card-title">Contacto</h3>
               
-              <div className="cta-contact-list">
+              <div ref={contactListRef} className="cta-contact-list">
                 <a href="tel:+543815551234" className="cta-contact-item">
                   <FontAwesomeIcon icon={faPhone} className="cta-contact-icon" />
                   <div className="cta-contact-text">
@@ -84,7 +101,7 @@ const CTASection = () => {
               </div>
 
               {/* Horarios */}
-              <div className="cta-hours">
+              <div ref={hoursRef} className="cta-hours">
                 <h4 className="cta-hours-title">Horarios</h4>
                 <div className="cta-hours-list">
                   <div className="cta-hours-item">
@@ -106,7 +123,7 @@ const CTASection = () => {
         </div>
 
         {/* Decorative quote */}
-        <div className="cta-quote">
+        <div ref={quoteRef} className="cta-quote">
           <p>"Tu belleza natural, perfeccionada con arte y precisión"</p>
         </div>
       </div>

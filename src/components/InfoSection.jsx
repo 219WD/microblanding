@@ -1,25 +1,88 @@
+// src/components/InfoSection.jsx
 import React from 'react';
 import './InfoSection.css';
-import microbladingDetail from '../assets/02.webp'; // Ajusta la ruta de tu imagen
+import SplitText from './SplitText';
+import useInfoSectionAnimations from '../hooks/useInfoSectionAnimations';
+import microbladingDetail from '../assets/02.webp';
 
 const InfoSection = () => {
+  const {
+    sectionRef,
+    titleRef,
+    numberRef,
+    imageRef,
+    subtitleRef,
+    importantRef,
+    processRef,
+    detailRef,
+    specsRef,
+    buttonsRef,
+    titleVisible,
+  } = useInfoSectionAnimations();
+
   return (
-    <section className="info-section">
+    <section ref={sectionRef} className="info-section">
       <div className="info-container">
+        
         {/* Título principal */}
         <div className="info-header">
-          <h2 className="info-main-title">
-            Más hot
-            <br />
-            cejas <em className="trend-italic">top</em>
+          <h2 ref={titleRef} className="info-main-title">
+            {titleVisible ? (
+              <>
+                <SplitText
+                  text="Más hot"
+                  className="title-line-split"
+                  delay={35}
+                  duration={1}
+                  ease="power3.out"
+                  splitType="chars"
+                  from={{ opacity: 0, y: 60 }}
+                  to={{ opacity: 1, y: 0 }}
+                  threshold={0}
+                  rootMargin="0px"
+                  textAlign="left"
+                  tag="span"
+                />
+                <br />
+                <SplitText
+                  text="cejas "
+                  className="title-line-split"
+                  delay={35}
+                  duration={1}
+                  ease="power3.out"
+                  splitType="chars"
+                  from={{ opacity: 0, y: 60 }}
+                  to={{ opacity: 1, y: 0 }}
+                  threshold={0}
+                  rootMargin="0px"
+                  textAlign="left"
+                  tag="span"
+                />
+                <SplitText
+                  text="top"
+                  className="title-line-split trend-italic"
+                  delay={35}
+                  duration={1}
+                  ease="power3.out"
+                  splitType="chars"
+                  from={{ opacity: 0, y: 60 }}
+                  to={{ opacity: 1, y: 0 }}
+                  threshold={0}
+                  rootMargin="0px"
+                  textAlign="left"
+                  tag="em"
+                />
+              </>
+            ) : null}
           </h2>
-          <span className="info-number">01</span>
+          <span ref={numberRef} className="info-number">01</span>
         </div>
 
         {/* Contenido principal */}
         <div className="info-content">
+          
           {/* Imagen */}
-          <div className="info-image-wrapper">
+          <div ref={imageRef} className="info-image-wrapper">
             <img
               src={microbladingDetail}
               alt="Resultado de microblading"
@@ -29,23 +92,21 @@ const InfoSection = () => {
 
           {/* Texto descriptivo */}
           <div className="info-text-content">
-            <h3 className="info-subtitle">Microblading</h3>
+            <h3 ref={subtitleRef} className="info-subtitle">Microblading</h3>
             
             <div className="info-description">
-              <p className="info-important">
+              <p ref={importantRef} className="info-important">
                 Solo apto para pieles normales a secas.
               </p>
-
-              <p className="info-process">
+              <p ref={processRef} className="info-process">
                 <strong>A tener en cuenta:</strong> Diseñamos (según grosor natural y gusto de la clienta) aplicamos anestesia, elegimos el pigmento y procedemos a pigmentar.
               </p>
-
-              <p className="info-detail">
+              <p ref={detailRef} className="info-detail">
                 Los primeros días el pigmento se ve más oscuro, pero el tono se irá suavizando con el paso de los días. Cuando las cejas se empiecen a curar, aparecerán unas costritas que da la sensación de que el pigmento se está perdiendo, pero esto es totalmente normal y natural del proceso de cicatrización. Luego, las células cutáneas empujarán otra vez el pigmento a las capas superficiales y veremos finalmente el tono real que quedará. Es en este momento si la clienta elige hacerse el retoque nuevamente.
               </p>
 
               {/* Información adicional */}
-              <div className="info-specs">
+              <div ref={specsRef} className="info-specs">
                 <div className="spec-item">
                   <span className="spec-label">Duración</span>
                   <span className="spec-value">6-18 meses</span>
@@ -61,7 +122,7 @@ const InfoSection = () => {
               </div>
 
               {/* Botones */}
-              <div className="info-buttons">
+              <div ref={buttonsRef} className="info-buttons">
                 <button className="info-btn info-btn-secondary">
                   Mas Información
                 </button>
